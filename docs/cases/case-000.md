@@ -11,7 +11,7 @@ case_image_alt: Renzo and Ping enter Larimar Research Institute's glass-walled l
 
 *Calm down and take a deep breath. You got this! Now where is my Pod?*
 
-Renzo had followed the case instructions to create his first Pod. Its only job was to run a simple program that did nothing. The command window reported that the Pod had been created, but when he checked whether it was running, it was nowhere to be found.
+Renzo had followed the case instructions to create his first Pod. Its only job was to run a simple program that did nothing. A command window on his laptop reported that the Pod had been created, but when he checked whether it was running, it was nowhere to be found.
 
 ```console title="RENZO'S COMMAND WINDOW"
 $ kubectl apply -f first-pod.yaml
@@ -43,20 +43,20 @@ As Renzo raised his hand toward his mouth, Ping rested his head on Renzo’s lef
 
 Renzo reread the case objective:
 
-!!! abstract "CASE 000: Your First Pod"
+!!! abstract "CASE OBJECTIVE"
     1. Create a namespace named `renzo`.
     2. Update the `first-pod.yaml` file with the following specifications:
-       - Name: `renzo-pod`
-       - Namespace: `renzo`
-       - Label: `cohort=4`
-       - Image: `registry.lri.internal/idle:1.0`
+        - Name: `renzo-pod`
+        - Namespace: `renzo`
+        - Label: `cohort=4`
+        - Image: `registry.lri.internal/idle:1.0`
     3. Deploy the Pod.
     4. Submit when the Pod reaches a `Running` state.
 
     **Allotted time:**  00:10:00
     **Time remaining:** 00:04:00
 
-*Six minutes already gone. First day, first case, and I’m already freezing up. Come on! Mom and Dad didn’t work all those extra shifts so I could panic over one missing Pod. Let’s find it.*
+*Six minutes already gone. First day, first case, and I’m already freezing up. Come on! Mom and Dad didn’t work all those long hours so I could panic over one missing Pod. Let’s find it.*
 
 “You good, bro?” Dev asked from the desk beside him.
 
@@ -90,7 +90,7 @@ $ kubectl get pods
 No resources found in default namespace.
 ```
 
-Renzo retraced his steps: he created the namespace successfully, edited the file, deployed the Pod, and even ran the last command twice, as if the Pod might appear the second time. Then he compared the final command with the Pod manifest, the file containing the Pod’s instructions, and it clicked.
+Renzo retraced his steps: he created the namespace successfully, edited the file, deployed the Pod, and even ran the last command twice, as if the Pod might appear the second time. Then he compared the final command with the Pod manifest, the file that described how the Pod should be configured, and it clicked.
 
 ```yaml title="FIRST-POD.YAML"
 apiVersion: v1
@@ -113,11 +113,11 @@ spec:
 
 ??? reveal "Reveal"
 
-    Comparing the Pod manifest with the command output made the mistake clear: the Pod was in `renzo`, but `kubectl get pods` had searched `default`. He had created `renzo` only minutes ago, but under pressure, he had forgotten to use `-n` to tell Kubernetes where to look.
+    Comparing the Pod manifest with the command output made the mistake clear: the Pod was in the `renzo` namespace, but `kubectl get pods` had searched the `default` namespace. He had created the `renzo` namespace only minutes ago, but under pressure, he had forgotten to use `-n` to tell Kubernetes where to look.
 
     He ran:
 
-    ```console
+    ```console title="RENZO'S TERMINAL"
     $ kubectl get pods -n renzo
     NAME        READY   STATUS    RESTARTS   AGE
     renzo-pod   1/1     Running   0          5m
@@ -135,7 +135,7 @@ spec:
 
     He ran:
 
-    ```console
+    ```console title="RENZO'S TERMINAL"
     $ kubectl get pods -A
     NAMESPACE          NAME                                       READY   STATUS      RESTARTS   AGE
     renzo              renzo-pod                                  1/1     Running     0           6m
@@ -167,32 +167,26 @@ spec:
 
     “Hmm. Weird, but whatever. I got my Pod running. Let me submit before my time runs out.”
 
-    ```text
-    CASE 000
-
+    ```text title="RENZO'S TERMINAL"
     CASE STATUS: COMPLETE
     TIME REMAINING: 00:01:19
     ```
 
-    Renzo leaned back in his chair and took a deep breath. *Case 000 done with a little over a minute to spare.*
+    Renzo leaned back in his chair and took a deep breath. *Case submitted with a little over a minute to spare.*
 
     “This internship is not going to be a walk in the park,” Renzo said.
 
     “Bro, we made it here out of thousands of applicants, didn’t we? Don’t worry,” Dev responded with a grin.
 
-    That comment brought their mentor’s morning introduction back to him. Hiro had looked as composed as he sounded. Tall and in his early thirties, he had stood before them in a dark navy blazer, black turtleneck, and silver pocket square. His thick black hair was swept back from his forehead. Rectangular black glasses framed his dark brown eyes, and his mustache and short beard were neatly trimmed. Despite how put-together he looked, his welcoming smile had made him seem easy to talk to.
+    That comment brought their mentor’s morning introduction back to him. Hiro had looked as composed as he sounded. Tall and in his early thirties, he had stood before them in a dark navy blazer, a black turtleneck, and a silver pocket square. His thick black hair was swept back from his forehead. Rectangular black glasses framed his dark brown eyes, and his mustache and short beard were neatly trimmed. Despite how put-together he looked, his welcoming smile had made him seem easy to talk to.
 
-    “Good morning, everyone. I’m Hiro, and I’ll be your mentor for the next twelve weeks. You were carefully selected from thousands of applicants, and every one of you earned your place in this room. There will be two checkpoints to review your progress: one at the end of week four and one at the end of week eight. The final evaluation will be at the end of week twelve, and that will determine who gets the full-time roles. Your case activity will be recorded and included in your checkpoint evaluations. Only four of you will reach the final stage.”
+    “Good morning, everyone. I’m Hiro, and I’ll be your mentor for the next twelve weeks. You were carefully selected from thousands of applicants, and every one of you earned your place in this room. There will be two checkpoints to review your progress: one at the end of week four and one at the end of week eight. Your case activity will be recorded and included in those evaluations. Only four of you will advance to the final four weeks. At the end of week twelve, a final evaluation will determine who receives a full-time offer.”
 
     Hiro paused, and his smile returned. “I know that sounds like a lot on your first morning. Focus on the case in front of you, learn from one another, and let your curiosity guide you. I’m glad you’re here.”
 
     The memory made Renzo even more anxious. He couldn’t afford to lose this once-in-a-lifetime opportunity to land a full-time job at Larimar Research Institute.
 
-    At the desk in front of him, Zara was already reading the title of the next case.
-
-    ```text title="CASE QUEUE"
-    CASE 001: THE POD THAT CAME BACK
-    ```
+    At the desk in front of him, Zara was already opening the next case.
 
     Renzo wondered how he was going to keep up with the other interns. He held on to Hiro’s advice: *One case at a time.*
 
