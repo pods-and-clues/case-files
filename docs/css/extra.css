@@ -784,6 +784,7 @@ footer.md-footer a:hover {
   border-left: 4px solid var(--file-red);
   border-radius: 4px;
   box-shadow: none;
+  font-size: inherit;
   margin: 2rem 0;
 }
 
