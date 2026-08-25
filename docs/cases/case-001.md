@@ -1,5 +1,6 @@
-# CASE 001 - ???
-## COMING SOON....
-
-Case updates are issued on a need-to-know basis.
-Follow [**Rey Linares**](https://rebrand.ly/t4n0fr5) on LinkedIn to receive mission-critical alerts.
+---
+case_coming_soon: true
+case_number: "001"
+case_title: The Pod That Came Back
+title: The Pod That Came Back
+---

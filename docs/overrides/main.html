@@ -44,3 +44,46 @@
   </script>
 
 {% endblock %}
+
+{% block content %}
+  {% if page and page.meta and page.meta.case_coming_soon %}
+    <section class="case-coming-soon" aria-labelledby="case-{{ page.meta.case_number }}-{{ page.meta.case_title | lower | replace(' ', '-') }}">
+      <div class="case-coming-soon__inner">
+        <p class="case-coming-soon__number">Case {{ page.meta.case_number }}</p>
+        <p class="case-coming-soon__classification">Confidential</p>
+        <h1 id="case-{{ page.meta.case_number }}-{{ page.meta.case_title | lower | replace(' ', '-') }}">{{ page.meta.case_title }}</h1>
+        <p class="case-coming-soon__status">Coming Soon</p>
+        <p class="case-coming-soon__message">This case file is still under investigation and has not been cleared for release.</p>
+        <p class="case-coming-soon__alerts">Follow <a href="https://rebrand.ly/t4n0fr5" target="_blank" rel="noopener noreferrer"><strong>Rey Linares</strong></a> on LinkedIn to receive mission-critical alerts.</p>
+        <p class="case-coming-soon__support"><strong>Enjoying the investigation?</strong> Use <strong>Give Feedback</strong> to tell the author which clue, character, or moment stood out. Reader feedback supports the series and shows that people are following the cases.</p>
+        <a class="case-coming-soon__return" href="{{ 'cases/' | url }}">&larr; Return to case files</a>
+      </div>
+    </section>
+  {% elif page and page.meta and page.meta.case_file %}
+    <div class="case-file">
+      <header class="case-file__hero" aria-labelledby="case-file-title">
+        {% if page.meta.case_image %}
+          <img
+            class="case-file__hero-image"
+            src="{{ page.meta.case_image | url }}"
+            alt="{{ page.meta.case_image_alt or '' }}"
+          >
+        {% endif %}
+        <div class="case-file__hero-shade" aria-hidden="true"></div>
+        <div class="case-file__heading">
+          <h1 id="case-file-title">{{ page.meta.case_title }}</h1>
+          <p class="case-file__number">Case {{ page.meta.case_number }}</p>
+          {% if page.meta.solve_it %}
+            <p class="case-file__mode">Solve It</p>
+          {% endif %}
+        </div>
+      </header>
+
+      <section class="case-file__body" aria-label="Case narrative">
+        {{ super() }}
+      </section>
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

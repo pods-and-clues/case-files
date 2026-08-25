@@ -1,5 +1,4 @@
 <footer class="md-footer casefile-footer">
-
   <p class="casefile-footer__title">
     <strong>LARIMAR RESEARCH INSTITUTE</strong>
   </p>
@@ -17,7 +16,7 @@
   <p class="casefile-footer__message">
     Case updates are issued on a need-to-know basis.
     <br>
-    <a href="https://rebrand.ly/t4n0fr5" target="_blank">
+    <a href="https://rebrand.ly/t4n0fr5" target="_blank" rel="noopener noreferrer">
       Follow Rey Linares on LinkedIn
     </a>
     for mission-critical alerts.
@@ -30,44 +29,40 @@
   <p class="casefile-footer__legal">
     © 2026 Reynaldo Linares. All rights reserved.
     <br>
-    Pods & Clues™ and all associated content are original works created by Reynaldo Linares.
-    <a href="/copyright/" class="casefile-footer__link">
+    Pods &amp; Clues™ and all associated content are original works created by Reynaldo Linares.
+    <a href="{{ 'copyright/' | url }}" class="casefile-footer__link">
       Learn more
     </a>.
   </p>
-
 </footer>
 
+<button type="button" class="feedback-float" onclick="openFeedbackModal()">
+  Give Feedback
+</button>
 
-<div class="feedback-float" onclick="openFeedbackModal()">
-  💬 Give Feedback
-</div>
-
-<!-- Feedback Modal -->
-<div id="feedbackModal" class="feedback-modal">
+<div id="feedbackModal" class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
   <div class="feedback-modal-content">
-    <span class="feedback-close" onclick="closeFeedbackModal()">&times;</span>
+    <button type="button" class="feedback-close" onclick="closeFeedbackModal()" aria-label="Close feedback form">&times;</button>
     <div class="feedback-form-wrapper">
-      <h3>We’d love your feedback!</h3>
+      <h3 id="feedback-title">We’d love your feedback!</h3>
       <p>Spotted a bug? Have a suggestion or even an idea for a future case? Let us know, we’re listening.</p>
 
       <form id="feedbackForm">
-        <input type="hidden" name="_subject" value="New Feedback from Pods & Clues">
+        <input type="hidden" name="_subject" value="New Feedback from Pods &amp; Clues">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="page_url" id="page-url">
-      
-        <label for="message"><strong>Your message:</strong></label><br>
-        <textarea name="message" rows="6" required placeholder="Tell us what you noticed or your idea..."></textarea><br><br>
-      
-        <label for="email"><strong>Your email (optional):</strong></label><br>
-        <input type="email" name="email" placeholder="you@example.com"><br><br>
-      
+
+        <label for="feedback-message"><strong>Your message:</strong></label>
+        <textarea id="feedback-message" name="message" rows="6" required placeholder="Tell us what you noticed or your idea..."></textarea>
+
+        <label for="feedback-email"><strong>Your email (optional):</strong></label>
+        <input id="feedback-email" type="email" name="email" placeholder="you@example.com">
+
         <button type="submit" id="feedbackSubmitBtn">Submit Feedback</button>
       </form>
-      
-      <!-- Placeholder for success -->
+
       <div id="feedbackSuccess" style="display: none;">
-        <h3>✅ Thank you!</h3>
+        <h3>Thank you!</h3>
         <p>Your feedback was sent successfully.</p>
       </div>
     </div>
