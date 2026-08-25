@@ -24,7 +24,6 @@ No resources found in default namespace.
 He looked around the Simulation Wing on the twenty-second floor of the Larimar Research Institute. This office was unlike anything Renzo had seen before. There were eight workstations arranged in two groups of four. Ping, his goldendoodle service dog, settled beneath the desk beside him. Each intern had received a laptop, an LRI-branded mug, and access to a private practice environment called a virtual cluster where they would complete their cases. Inside it, namespaces worked like named workspaces. Against the back wall, a large monitor displayed the cohort’s progress.
 
 ```text title="MONITORING CONSOLE"
-CASE 000
 COHORT 4
 
 ALLOTTED TIME: 00:10:00
