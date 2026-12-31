@@ -1,7 +1,7 @@
 // Public settings only. Leave blank until the owner verifies the destinations.
 (() => {
   const signup = ''; // Kit hosted signup page HTTPS URL
-  const measurement = ''; // GA4 G-... ID
+  const measurement = 'G-1KVBW0E8NH'; // GA4 G-... ID
   const article = document.querySelector('article.md-content__inner');
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '');
   if (!article || !['', '/cases/case-000', '/cases/case-001'].includes(path)) return;
