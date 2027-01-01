@@ -35,35 +35,8 @@
   <button type="button" value="no">Decline</button></div>
 </section>
 
-<button type="button" class="feedback-float" onclick="openFeedbackModal()">
-  Give Feedback
-</button>
-
-<div id="feedbackModal" class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
-  <div class="feedback-modal-content">
-    <button type="button" class="feedback-close" onclick="closeFeedbackModal()" aria-label="Close feedback form">&times;</button>
-    <div class="feedback-form-wrapper">
-      <h3 id="feedback-title">We’d love your feedback!</h3>
-      <p>Spotted a bug? Have a suggestion or even an idea for a future case? Let us know, we’re listening.</p>
-
-      <form id="feedbackForm">
-        <input type="hidden" name="_subject" value="New Feedback from Pods &amp; Clues">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="page_url" id="page-url">
-
-        <label for="feedback-message"><strong>Your message:</strong></label>
-        <textarea id="feedback-message" name="message" rows="6" required placeholder="Tell us what you noticed or your idea..."></textarea>
-
-        <label for="feedback-email"><strong>Your email (optional):</strong></label>
-        <input id="feedback-email" type="email" name="email" placeholder="you@example.com">
-
-        <button type="submit" id="feedbackSubmitBtn">Submit Feedback</button>
-      </form>
-
-      <div id="feedbackSuccess" style="display: none;">
-        <h3>Thank you!</h3>
-        <p>Your feedback was sent successfully.</p>
-      </div>
-    </div>
-  </div>
-</div>
+<dialog id="case-dispatch" aria-label="Subscribe to case updates">
+  <form method="dialog"><button aria-label="Close signup" type="submit" autofocus>×</button></form>
+  <iframe title="Case updates signup" data-src="/updates.html#dispatch"></iframe>
+  <a href="/updates.html" target="_blank" rel="noopener">Open the signup page ↗</a>
+</dialog>
