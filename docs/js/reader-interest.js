@@ -41,7 +41,7 @@
   }
   if (/^G-[A-Z0-9]+$/.test(measurement) && !navigator.globalPrivacyControl) {
     const controls = document.createElement('p');
-    controls.textContent = 'Allow Google Analytics (uses cookies) and Cloudflare Web Analytics on this page? We measure visits, reveal opens and link clicks. ';
+    controls.textContent = 'Allow Google Analytics (uses cookies) on this page? We measure visits, reveal opens and link clicks. ';
     article.prepend(controls);
     for (const choice of ['Allow', 'Decline']) {
       const button = document.createElement('button');
@@ -65,13 +65,6 @@
           location.reload();
         };
         controls.replaceChildren(stop);
-        const beacon = document.querySelector('meta[name="reader-beacon"]');
-        if (beacon) {
-          const cf = document.createElement('script');
-          cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-          cf.dataset.cfBeacon = JSON.stringify({token: beacon.content});
-          document.head.append(cf);
-        }
         const script = document.createElement('script');
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
