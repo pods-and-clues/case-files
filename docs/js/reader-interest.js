@@ -1,16 +1,29 @@
-// Public settings only. Leave blank until the owner verifies the destinations.
 (() => {
-  const signup = '/updates.html';
-  const measurement = 'G-1KVBW0E8NH'; // GA4 G-... ID
-  const article = document.querySelector('article.md-content__inner');
-  const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '');
-  if (!article || !['', '/cases/case-000', '/cases/case-001'].includes(path)) return;
+  const measurement = 'G-1KVBW0E8NH';
+  const banner = document.getElementById('reader-consent');
+  const settings = document.getElementById('privacy-settings');
+  if (!banner || !settings) return;
+  if (navigator.globalPrivacyControl) return;
+
+  const key = 'pods-clues.analytics.v1';
+  const path = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+  const scoped = ['', '/cases/case-000', '/cases/case-001'].includes(path);
+  let enabled = false;
   let track = () => {};
+
+  function preference() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (saved && saved.expires > Date.now() && ['yes', 'no'].includes(saved.choice)) return saved.choice;
+    } catch { /* Storage is optional. */ }
+    return null;
+  }
+
   function measureLink(link, name) {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
           event.ctrlKey || event.shiftKey || event.altKey || link.target ||
-          !window.dataLayer) return;
+          !enabled) return;
       event.preventDefault();
       let pending = true;
       function follow() {
@@ -23,70 +36,68 @@
       track(name, { event_callback: follow, event_timeout: 400 });
     });
   }
-  const panel = document.createElement('aside');
-  panel.className = 'admonition info';
-  function add(tag, text) {
-    const node = document.createElement(tag);
-    node.textContent = text;
-    panel.append(node);
-    return node;
-  }
-  if (signup) {
-    add('p', 'LRI • Investigator dispatches').className = 'admonition-title';
-    add('p', 'What brought the Pod back? Get new Pods & Clues cases and occasional practice challenges by email. Unsubscribe anytime.');
-    const link = add('a', 'Request case updates →');
-    link.className = 'md-button';
-    link.href = signup;
-    measureLink(link, 'signup_link_click');
-  }
-  if (/^G-[A-Z0-9]+$/.test(measurement) && !navigator.globalPrivacyControl) {
-    const controls = document.createElement('p');
-    controls.textContent = 'Allow Google Analytics (uses cookies) on this page? We measure visits, reveal opens and link clicks. ';
-    article.prepend(controls);
-    for (const choice of ['Allow', 'Decline']) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'md-button';
-      button.textContent = choice;
-      button.style.margin = '0.25rem';
-      controls.append(button);
-      button.onclick = () => {
-        if (choice !== 'Allow') {
-          controls.remove();
-          return;
-        }
-        const stop = document.createElement('button');
-        stop.type = 'button';
-        stop.className = 'md-button';
-        stop.textContent = 'Stop analytics and reload';
-        stop.onclick = () => {
-          window['ga-disable-' + measurement] = true;
-          track = () => {};
-          location.reload();
-        };
-        controls.replaceChildren(stop);
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
-        window.dataLayer = window.dataLayer || [];
-        function send() { window.dataLayer.push(arguments); }
-        send('js', new Date());
-        send('config', measurement, {
-          page_location: location.origin + location.pathname,
-          page_referrer: '',
-          allow_google_signals: false, allow_ad_personalization_signals: false
-        });
-        track = (name, options = {}) => send('event', name, options);
-        document.head.append(script);
-      };
-    }
-    const reveal = article.querySelector('details.reveal');
-    if (reveal) reveal.addEventListener('toggle', () => {
-      if (reveal.open) track('case_reveal_open');
+
+  function enable() {
+    if (!scoped || enabled) return;
+    enabled = true;
+    window.dataLayer = window.dataLayer || [];
+    function send() { window.dataLayer.push(arguments); }
+    send('js', new Date());
+    send('config', measurement, {
+      page_location: location.origin + location.pathname,
+      page_referrer: '',
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
     });
-    article.querySelectorAll('a[href*="case-001"]').forEach(link => {
-      measureLink(link, 'next_case_click');
-    });
+    track = (name, options = {}) => send('event', name, options);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
+    document.head.append(script);
   }
-  if (panel.childElementCount) article.append(panel);
+
+  function stop() {
+    if (!enabled) return;
+    window['ga-disable-' + measurement] = true;
+    track = () => {};
+    location.reload();
+  }
+
+  const article = document.querySelector('article.md-content__inner');
+  const reveal = article?.querySelector('details.reveal');
+  reveal?.addEventListener('toggle', () => {
+    if (reveal.open) track('case_reveal_open');
+  });
+  article?.querySelectorAll('a[href*="case-001"]').forEach(link => measureLink(link, 'next_case_click'));
+  document.querySelectorAll('[data-case-updates]').forEach(link => measureLink(link, 'signup_link_click'));
+
+  settings.hidden = false;
+  settings.onclick = () => {
+    banner.hidden = !banner.hidden;
+    if (!banner.hidden) banner.querySelector('button').focus();
+  };
+  banner.querySelectorAll('button').forEach(button => {
+    button.onclick = () => {
+      const choice = button.value;
+      const expiry = new Date();
+      expiry.setMonth(expiry.getMonth() + 6);
+      try {
+        localStorage.setItem(key, JSON.stringify({choice, expires: expiry.getTime()}));
+      } catch { /* Apply only to this page if storage is unavailable. */ }
+      banner.hidden = true;
+      if (choice === 'yes') enable();
+      else stop();
+    };
+  });
+  function sync() {
+    const choice = preference();
+    banner.hidden = !scoped || !!choice;
+    if (choice === 'yes') enable();
+    else stop();
+  }
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) sync();
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  sync();
 })();

@@ -1390,3 +1390,27 @@ footer.md-footer a:hover {
     transition: none;
   }
 }
+
+/* Reader preferences */
+.casefile-footer .casefile-footer__legal { color: #c4ced5; }
+.casefile-footer [data-case-updates] { font-weight: bold; text-decoration: underline; }
+#privacy-settings:not([hidden]) { display: block; margin: .45rem auto; color: #d1a84c; text-decoration: underline; cursor: pointer; }
+#reader-consent:not([hidden]) {
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  width: min(700px, 94vw); padding: 12px 16px; z-index: 10000;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #0b1823; color: #f4eddf; border: 1px solid #927640; border-radius: 10px;
+  box-shadow: 0 4px 20px #0003; font: 15px/1.45 system-ui, sans-serif;
+}
+#reader-consent a { color: #efd18b; text-decoration: underline; }
+#reader-consent div { display: flex; gap: 8px; }
+#reader-consent button { cursor: pointer; padding: 0 14px; min-height: 44px; border: 1px solid #d1a84c; border-radius: 6px; color: #f4eddf; }
+#reader-consent button:hover, #reader-consent button:focus-visible { background: #f4eddf; color: #0b1823; }
+body:has(#reader-consent:not([hidden])) .feedback-float { visibility: hidden; }
+body:has(#reader-consent:not([hidden])) .casefile-footer { padding-bottom: 112px; }
+@media (max-width: 620px) {
+  #reader-consent:not([hidden]) { flex-direction: column; gap: 8px; }
+  #reader-consent div { width: 100%; }
+  #reader-consent button { flex: 1; }
+  body:has(#reader-consent:not([hidden])) .casefile-footer { padding-bottom: 200px; }
+}
