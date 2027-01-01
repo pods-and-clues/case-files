@@ -1,0 +1,42 @@
+<footer class="md-footer casefile-footer">
+  <p class="casefile-footer__title">
+    <strong>LARIMAR RESEARCH INSTITUTE</strong>
+  </p>
+
+  <p class="casefile-footer__line">
+    MONITORING CONSOLE
+  </p>
+
+  <p class="casefile-footer__status">
+    <span class="casefile-footer__mono">
+      SYSTEM STATUS: <strong>OPERATIONAL</strong>
+    </span>
+  </p>
+
+  <p class="casefile-footer__message">
+    {% if page and page.meta and page.meta.case_coming_soon %}
+    <a href="/updates.html" data-case-updates>Notify me when this case opens →</a>
+    {% else %}
+    Get an email when the next case opens.<br>
+    <a href="/updates.html" data-case-updates>Subscribe to case updates →</a>
+    {% endif %}
+  </p>
+  <p class="casefile-footer__classification">CLASSIFICATION: INTERNAL</p>
+  <p class="casefile-footer__legal">
+    © 2026–2027 Reynaldo Linares. All rights reserved.<br>
+    <a href="/copyright/">Copyright</a> · <a href="/copyright/#privacy">Privacy</a> ·
+    <a href="mailto:investigations@podsandclues.com">Contact</a>
+    <button type="button" id="privacy-settings" hidden>Privacy settings</button>
+  </p>
+</footer>
+<section id="reader-consent" aria-label="Analytics preferences" hidden>
+  <span>Allow Google Analytics cookies to measure visits, reveals and clicks? <a href="/copyright/#privacy">Privacy</a></span>
+  <div><button type="button" value="yes">Allow</button>
+  <button type="button" value="no">Decline</button></div>
+</section>
+
+<dialog id="case-dispatch" aria-label="Subscribe to case updates">
+  <form method="dialog"><button aria-label="Close signup" type="submit" autofocus>×</button></form>
+  <iframe title="Case updates signup" data-src="/updates.html#dispatch"></iframe>
+  <a href="/updates.html" target="_blank" rel="noopener">Open the signup page ↗</a>
+</dialog>

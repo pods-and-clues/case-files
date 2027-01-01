@@ -1,0 +1,96 @@
+<!--
+  Copyright (c) 2016-2025 Martin Donath <martin.donath@squidfunk.com>
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+{% extends "base.html" %}
+
+<!-- Custom front matter -->
+{% block extrahead %}
+  <!-- Apple-touch-icons -->
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="{{ 'assets/homepage/apple-touch-icon.png' | url }}"
+  >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pods & Clues">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Android-touch-icons -->
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  <meta name="theme-color" content="#2a5bff">
+
+{% endblock %}
+
+{% block content %}
+  {% if page and page.meta and page.meta.case_coming_soon %}
+    <section class="case-coming-soon" aria-labelledby="case-{{ page.meta.case_number }}-{{ page.meta.case_title | lower | replace(' ', '-') }}">
+      <div class="case-coming-soon__inner">
+        <p class="case-coming-soon__number">Case {{ page.meta.case_number }}</p>
+        <p class="case-coming-soon__classification">Access restricted</p>
+        <h1 id="case-{{ page.meta.case_number }}-{{ page.meta.case_title | lower | replace(' ', '-') }}">{{ page.meta.case_title }}</h1>
+        <p class="case-coming-soon__status">Coming Soon</p>
+        <p class="case-coming-soon__message">This investigation is still underway. Request an email below when the file is declassified.</p>
+        <a class="case-coming-soon__return" href="{{ 'cases/' | url }}">&larr; Return to case files</a>
+      </div>
+    </section>
+  {% elif page and page.meta and page.meta.case_file %}
+    <div class="case-file">
+      <header class="case-file__hero" aria-labelledby="case-file-title">
+        {% if page.meta.case_image %}
+          <img
+            class="case-file__hero-image"
+            src="{{ page.meta.case_image | url }}"
+            alt="{{ page.meta.case_image_alt or '' }}"
+          >
+        {% endif %}
+        <div class="case-file__hero-shade" aria-hidden="true"></div>
+        <div class="case-file__heading">
+          <h1 id="case-file-title">{{ page.meta.case_title }}</h1>
+          <p class="case-file__number">Case {{ page.meta.case_number }}</p>
+          {% if page.meta.solve_it %}
+            <p class="case-file__mode">Solve It</p>
+          {% endif %}
+        </div>
+      </header>
+
+      <section class="case-file__body" aria-label="Case narrative">
+        {{ super() }}
+        {% if page.meta.solve_it %}
+        <section class="case-debrief" aria-labelledby="debrief-title">
+          <p class="debrief-label">Larimar Research Institute &nbsp; / &nbsp; Case {{ page.meta.case_number }}</p>
+          <h2 id="debrief-title">Investigation debrief</h2>
+          <p>Pick any question. Even a one-line reply helps shape the next case.</p>
+          <ul>
+            <li>Did you solve the mystery before the reveal?</li>
+            <li>What did you learn about Kubernetes?</li>
+            <li>Would you investigate another case?</li>
+          </ul>
+          <a class="debrief-action" href="mailto:investigations@podsandclues.com?subject=Case%20{{ page.meta.case_number }}%20debrief&amp;body=Did%20I%20solve%20it%20before%20the%20reveal%3F%20%0D%0A%0D%0AWhat%20did%20I%20learn%20about%20Kubernetes%3F%20%0D%0A%0D%0AWould%20I%20investigate%20another%20case%3F%20">Share your findings by email →</a>
+          <small>Opens a draft in your email app. You can also write to investigations@podsandclues.com.</small>
+        </section>
+        {% endif %}
+      </section>
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
