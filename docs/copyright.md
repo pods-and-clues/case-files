@@ -26,9 +26,9 @@ You can read every case without analytics. If you allow it, Google Analytics use
 
 This browser remembers your choice for six months when local storage is available. Use **Privacy settings** in the footer to change it. Declining stops future measurement. It does not erase data already sent. You can clear existing cookies in your browser. We respect Global Privacy Control.
 
-[Case updates](/updates.html) are optional. Kit processes your email address to confirm your subscription and send updates. Unsubscribe using the link in any update. The signup page does not load Google Analytics.
+[Case updates](updates.html) are optional. Kit processes your email address to confirm your subscription and send updates. Unsubscribe using the link in any update. The signup form runs on a separate page without Google Analytics, even when displayed in a dialog. With your permission, the case page measures the signup link click.
 
-If you send feedback, FormSubmit processes your message, the page address and any email address you provide. Please leave out private credentials and sensitive details. Feedback does not subscribe you to updates.
+The investigation debrief opens a draft in your email app. We receive your address and comments only when you send the email. Please leave out sensitive details. Feedback does not subscribe you to updates.
 
 ---
 
