@@ -36,6 +36,7 @@ extra_css:
 
 extra_javascript:
   - js/feedback-scroll.js
+  - js/reader-interest.js
 
 markdown_extensions:
   - admonition
