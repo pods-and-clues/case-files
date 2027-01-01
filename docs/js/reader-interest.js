@@ -1,6 +1,6 @@
 // Public settings only. Leave blank until the owner verifies the destinations.
 (() => {
-  const signup = ''; // Kit hosted signup page HTTPS URL
+  const signup = '/updates.html';
   const measurement = 'G-1KVBW0E8NH'; // GA4 G-... ID
   const article = document.querySelector('article.md-content__inner');
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '');
@@ -14,7 +14,7 @@
     panel.append(node);
     return node;
   }
-  if (/^https:\/\/[a-z0-9.-]+(?:\/|$)/i.test(signup)) {
+  if (signup) {
     add('p', 'LRI • Investigator dispatches').className = 'admonition-title';
     add('p', 'What brought the Pod back? Get new Pods & Clues cases and occasional practice challenges by email. Unsubscribe anytime.');
     const link = add('a', 'Request case updates →');
