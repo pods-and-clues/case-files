@@ -38,15 +38,6 @@
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   <meta name="theme-color" content="#2a5bff">
 
-  {% if page and page.file.src_path in ['index.md', 'cases/case-000.md', 'cases/case-001.md'] %}
-  <meta name="reader-beacon" content="34b3d2da724148d6a419f139bd540f65">
-  {% else %}
-  <!-- Cloudflare Web Analytics -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-    data-cf-beacon='{"token": "34b3d2da724148d6a419f139bd540f65"}'>
-  </script>
-  {% endif %}
-
 {% endblock %}
 
 {% block content %}
