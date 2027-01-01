@@ -35,7 +35,6 @@ extra_css:
   - css/extra.css
 
 extra_javascript:
-  - js/feedback-scroll.js
   - js/reader-interest.js
 
 markdown_extensions:
@@ -61,5 +60,6 @@ plugins:
   - autorefs
   - minify:
       minify_html: true
+
 
 
