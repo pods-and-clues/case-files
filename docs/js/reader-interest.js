@@ -3,7 +3,7 @@
   const banner = document.getElementById('reader-consent');
   const settings = document.getElementById('privacy-settings');
   if (!banner || !settings) return;
-  if (navigator.globalPrivacyControl) return;
+
 
   const key = 'pods-clues.analytics.v1';
   const path = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
@@ -69,7 +69,30 @@
     if (reveal.open) track('case_reveal_open');
   });
   article?.querySelectorAll('a[href*="case-001"]').forEach(link => measureLink(link, 'next_case_click'));
-  document.querySelectorAll('[data-case-updates]').forEach(link => measureLink(link, 'signup_link_click'));
+  const dialog = document.getElementById('case-dispatch');
+  document.querySelectorAll('[data-case-updates]').forEach(link => {
+    if (!dialog?.showModal) {
+      measureLink(link, 'signup_link_click');
+      return;
+    }
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      const frame = dialog.querySelector('iframe');
+      if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+      dialog.showModal();
+      event.preventDefault();
+      track('signup_link_click');
+    });
+  });
+  dialog?.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+
+  if (navigator.globalPrivacyControl) return;
 
   settings.hidden = false;
   settings.onclick = () => {
