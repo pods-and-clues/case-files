@@ -5,31 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Case updates | Pods &amp; Clues</title>
+<title>Investigator dispatches | Pods &amp; Clues</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#081622;color:#eff7ff;font:1.05rem/1.55 system-ui}
-main{max-width:34rem;margin:8vh auto;padding:1.5rem}
-a,small{color:#77ead3}
-small{display:block;margin-top:3rem;letter-spacing:.13em}
-h1{font-size:clamp(2rem,8vw,3rem);line-height:1.1;margin:.5em 0}
-form{border-top:1px solid #375164;margin-top:2rem;padding-top:1.5rem}
-input,button{display:block;width:100%;padding:.85rem;border:0;border-radius:.4rem;font:inherit;margin:.5rem 0 1rem}
-button{background:#77ead3;color:#081622;font-weight:700;cursor:pointer}
-:focus-visible{outline:3px solid #ffc75a;outline-offset:4px}
-p{color:#c3d4e1}form p{font-size:.9rem}
+body{margin:0;background:#0b1823;color:#14222e;font:16px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:8vh auto;padding:0 14px}
+nav{margin-bottom:24px}
+nav a{color:#efd18b}
+article{background:#f4eddf;padding:clamp(18px,5vw,32px);border-top:5px solid #d1a84c;box-shadow:0 12px 35px #0004}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #b8ac96}
+header,h2{font:700 12px/1.4 monospace;letter-spacing:.08em;text-transform:uppercase}
+header span{color:#943832;border:2px solid;padding:4px 8px;transform:rotate(-4deg)}
+h1{font:bold clamp(29px,7vw,39px)/1.04 Georgia,serif;margin:8px 0}
+h2{margin:20px 0 0;color:#8c342f}
+p{margin:12px 0 18px}
+label{font-size:14px;font-weight:650}
+input,button{display:block;width:100%;min-height:46px;padding:10px 12px;font:inherit;border:1px solid #766e61}
+input{margin:4px 0 10px;background:#fffdf7;color:#14222e}
+button{cursor:pointer;background:#0b1823;color:#f4eddf;font-weight:bold;border:0}
+button:hover{color:#efd18b}
+small{display:block;margin-top:14px;font-size:13px;color:#44515a}
+small a{color:#78312d}
+:focus-visible{outline:3px solid #b25639;outline-offset:2px}
+#dispatch:target{margin:0;padding:0}
+#dispatch:target nav{display:none}
+#dispatch:target article{padding:16px 22px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 </style>
 </head>
-<body><main>
-<a href="/">← Pods &amp; Clues</a>
-<small>LARIMAR RESEARCH INSTITUTE</small>
+<body>
+<main id="dispatch">
+<nav><a href="/">← Return to Pods &amp; Clues</a></nav>
+<article>
+<header>Larimar Research Institute <span>Dispatches</span></header>
+<h2>Pods &amp; Clues</h2>
 <h1>Get the next case.</h1>
-<p>Who brought the Pod back? Get new mysteries and occasional Kubernetes challenges delivered to your inbox. Read the story on its own or try the lab.</p>
-<form action="https://app.kit.com/forms/10412470/subscriptions" method="post">
+<p>When a new mystery opens, we’ll send you the case file. Solve it from the story alone or try the Kubernetes lab.</p>
+<form action="https://app.kit.com/forms/10412470/subscriptions" method="post" target="_blank" rel="noopener noreferrer">
 <label for="email">Email address</label>
 <input id="email" type="email" name="email_address" autocomplete="email" required>
-<p>Kit handles your subscription. Check your inbox for a confirmation link. You can unsubscribe anytime.</p>
-<button type="submit">Send me case updates</button>
+<button type="submit">Send me case updates →</button>
+<small>Kit opens in a new tab. Confirm by email to join. Unsubscribe anytime. <a href="/copyright/#privacy" target="_blank" rel="noopener noreferrer">Privacy</a></small>
 </form>
-<a href="/copyright/#privacy">Privacy</a>
-</main></body></html>
+</article>
+</main>
+</body>
+</html>
